@@ -7,8 +7,8 @@ DB_HOST=localhost
 DB_PORT=3306
 DB_USER=root
 DB_PASSWORD=root
-DB_NAME=hrms
+DB_NAME=wms
 
 # Konfigurasi JWTs
-JWT_SECRET=hrmspetro
+JWT_SECRET=wmspetro
 JWT_EXPIRES_IN=7d
