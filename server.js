@@ -8,8 +8,8 @@ const sequelize = require('./config/sequelize');
 const app = express();
 
 app.use(cors({
-  // origin: ['http://localhost:5173', 'http://192.168.1.2:5173', 'https://hrms.petrolum.cloud'],
-  origin: ['https://hrms.petrolum.cloud'],
+  origin: ['http://localhost:5173', 'http://192.168.1.2:5173', 'https://hrms.petrolum.cloud'],
+  // origin: ['https://hrms.petrolum.cloud'],
   credentials: true
 }));
 
@@ -23,47 +23,16 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 // --- ROUTES ---
 const authRoutes = require('./routes/auth');
 const employeeRoutes = require('./routes/employee');
-const companyRoutes = require('./routes/company');
-const branchRoutes = require('./routes/branch');
-const departmentRoutes = require('./routes/department');
-const jobPositionRoutes = require('./routes/job_position');
-const projectRoutes = require('./routes/project');
-const attendanceRoutes = require('./routes/attendance');
-const overtimeRoutes = require('./routes/overtime');
-const cashAdvanceRoutes = require('./routes/cash_advance');
-const payrollRoutes = require('./routes/payroll');
-const leaveRoutes = require('./routes/leave');
-const reimbursementRoutes = require('./routes/reimbursement');
-const leaveTypeRoutes = require('./routes/leave_type');
-const salaryManagementRoutes = require('./routes/salary_management');
-const shiftRoutes = require('./routes/shift');                 
-const employeeShiftRoutes = require('./routes/employee_shift'); 
-const employeeProjectScheduleRoutes = require('./routes/employeeProjectSchedule');
 
 app.use('/api/auth', authRoutes);
 app.use('/api/employees', employeeRoutes);
-app.use('/api/companies', companyRoutes);
-app.use('/api/branches', branchRoutes);
-app.use('/api/departments', departmentRoutes);
-app.use('/api/job-positions', jobPositionRoutes);
-app.use('/api/projects', projectRoutes);
-app.use('/api/attendances', attendanceRoutes);
-app.use('/api/overtimes', overtimeRoutes);
-app.use('/api/cash-advances', cashAdvanceRoutes);
-app.use('/api/payroll', payrollRoutes);
-app.use('/api/leave-requests', leaveRoutes);
-app.use('/api/reimbursements', reimbursementRoutes);
-app.use('/api/leave-types', leaveTypeRoutes);
-app.use('/api/salary-management', salaryManagementRoutes);
-app.use('/api/shifts', shiftRoutes);                 
-app.use('/api/employee-shifts', employeeShiftRoutes); 
-app.use('/api/employee-project-schedules', employeeProjectScheduleRoutes);
+
 
 // Base Endpoint
 app.get('/', (req, res) => {
   res.json({
     status: 'success',
-    message: 'API HRMS Lapangan Multi-Project is running smoothly!'
+    message: 'API WRMS is running smoothly!'
   });
 });
 
