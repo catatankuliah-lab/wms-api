@@ -1,3 +1,4 @@
+// services/user.service.js
 const { Op } = require('sequelize');
 const sequelize = require('../config/sequelize');
 const { User } = require('../models');
@@ -9,6 +10,16 @@ const ALLOWED_ROLES = [
     'QC_OFFICER',
     'WEIGH_CLERK',
     'SECURITY'
+];
+
+const ALLOWED_SORT_FIELDS = [
+    'name',
+    'username',
+    'email',
+    'role',
+    'is_active',
+    'created_at',
+    'updated_at'
 ];
 
 const createError = (message, statusCode = 400) => {
@@ -91,30 +102,68 @@ const getAllUsersService = async (query = {}) => {
 
     const where = {};
 
-    if (query.role) {
-        where.role = query.role;
+    // 1. Pencarian kata kunci (name, username, email)
+    const keyword = query.search ? String(query.search).trim() : '';
+    if (keyword) {
+        where[Op.or] = [
+            { name: { [Op.like]: `%${keyword}%` } },
+            { username: { [Op.like]: `%${keyword}%` } },
+            { email: { [Op.like]: `%${keyword}%` } }
+        ];
     }
+
+    // 2. Filter role (mendukung 1 role atau multi-role dipisah koma)
+    if (query.role) {
+        const roles = String(query.role)
+            .split(',')
+            .map((r) => r.trim().toUpperCase())
+            .filter(Boolean);
+
+        const invalidRoles = roles.filter((r) => !ALLOWED_ROLES.includes(r));
+        if (invalidRoles.length > 0) {
+            throw createError(`Filter role tidak valid: ${invalidRoles.join(', ')}`, 400);
+        }
+
+        where.role = roles.length > 1 ? { [Op.in]: roles } : roles[0];
+    }
+
+    // 3. Filter status aktif (1 / 0)
     if (query.is_active !== undefined && query.is_active !== '') {
         where.is_active = query.is_active === 'true' || query.is_active === '1' ? 1 : 0;
     }
-    if (query.assigned_complex_id) {
-        where.assigned_complex_id = query.assigned_complex_id;
+
+    // 4. Filter penempatan gudang (atau user yang belum ditempatkan)
+    if (query.unassigned === 'true' || query.unassigned === '1') {
+        where.assigned_complex_id = { [Op.is]: null };
+        where.assigned_unit_id = { [Op.is]: null };
+    } else {
+        if (query.assigned_complex_id) {
+            where.assigned_complex_id = query.assigned_complex_id;
+        }
+        if (query.assigned_unit_id) {
+            where.assigned_unit_id = query.assigned_unit_id;
+        }
     }
-    if (query.assigned_unit_id) {
-        where.assigned_unit_id = query.assigned_unit_id;
+
+    // 5. Filter rentang tanggal pembuatan akun (created_at)
+    if (query.start_date || query.end_date) {
+        where.created_at = {};
+        if (query.start_date) {
+            where.created_at[Op.gte] = new Date(`${query.start_date}T00:00:00.000+07:00`);
+        }
+        if (query.end_date) {
+            where.created_at[Op.lte] = new Date(`${query.end_date}T23:59:59.999+07:00`);
+        }
     }
-    if (query.search) {
-        where[Op.or] = [
-            { name: { [Op.like]: `%${query.search}%` } },
-            { username: { [Op.like]: `%${query.search}%` } },
-            { email: { [Op.like]: `%${query.search}%` } }
-        ];
-    }
+
+    // 6. Sorting dinamis dengan whitelist
+    const sortBy = ALLOWED_SORT_FIELDS.includes(query.sort_by) ? query.sort_by : 'created_at';
+    const sortOrder = String(query.sort_order).toUpperCase() === 'ASC' ? 'ASC' : 'DESC';
 
     const { count, rows } = await User.findAndCountAll({
         where,
         attributes: { exclude: ['password_hash'] },
-        order: [['created_at', 'DESC']],
+        order: [[sortBy, sortOrder]],
         limit,
         offset
     });

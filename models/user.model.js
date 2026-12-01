@@ -73,7 +73,6 @@ const User = sequelize.define('User', {
     }
 });
 
-// Sembunyikan password_hash secara default saat di-serialize ke JSON
 User.prototype.toJSON = function () {
     const values = { ...this.get() };
     delete values.password_hash;

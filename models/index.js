@@ -24,8 +24,12 @@ User.hasMany(ActivityLog, {
     foreignKey: 'actor_id'
 });
 
-attachAuditHooks(Region);
-attachAuditHooks(User);
+// Otomatis pasang audit hook ke semua model kecuali ActivityLog
+Object.values(sequelize.models).forEach((model) => {
+    if (model.tableName !== 'activity_logs') {
+        attachAuditHooks(model);
+    }
+});
 
 module.exports = {
     sequelize,

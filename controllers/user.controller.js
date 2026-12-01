@@ -9,7 +9,7 @@ const {
 const getAuditContext = (req) => ({
     actorId: req.user ? req.user.id : null,
     meta: {
-        ipAddress: req.ip,
+        ipAddress: req.ip || req.connection?.remoteAddress || null,
         userAgent: req.get('user-agent') || null
     }
 });
@@ -46,7 +46,8 @@ const getUsers = async (req, res) => {
             data: result.data
         });
     } catch (error) {
-        return res.status(500).json({
+        const statusCode = error.statusCode || 500;
+        return res.status(statusCode).json({
             status: 'error',
             message: error.message
         });
