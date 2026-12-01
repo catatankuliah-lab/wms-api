@@ -22,10 +22,12 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // --- ROUTES ---
 const authMiddleware = require('./middlewares/auth.middleware');
+const authRoutes = require('./routes/auth.routes');
 const regionRoutes = require('./routes/region.routes');
 const activityLogRoutes = require('./routes/activityLog.routes');
 const userRoutes = require('./routes/user.routes');
 
+app.use('/api/auth', authRoutes);
 app.use('/api/users', authMiddleware, userRoutes);
 app.use('/api/regions', authMiddleware, regionRoutes);
 app.use('/api/activity-logs', authMiddleware, activityLogRoutes);
