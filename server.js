@@ -21,12 +21,14 @@ app.use('/uploads', express.static(path.join(__dirname, 'public/uploads')));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // --- ROUTES ---
-const authRoutes = require('./routes/auth');
-const employeeRoutes = require('./routes/employee');
+const authMiddleware = require('./middlewares/auth.middleware');
+const regionRoutes = require('./routes/region.routes');
+const activityLogRoutes = require('./routes/activityLog.routes');
+const userRoutes = require('./routes/user.routes');
 
-app.use('/api/auth', authRoutes);
-app.use('/api/employees', employeeRoutes);
-
+app.use('/api/users', authMiddleware, userRoutes);
+app.use('/api/regions', authMiddleware, regionRoutes);
+app.use('/api/activity-logs', authMiddleware, activityLogRoutes);
 
 // Base Endpoint
 app.get('/', (req, res) => {
