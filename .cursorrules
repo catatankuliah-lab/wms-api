@@ -1,0 +1,7 @@
+Always follow AGENTS.md.
+Only load documentation that is relevant to the current task.
+Do not refactor unrelated code.
+Do not change API responses unless requested.
+Do not change the database schema unless requested.
+Before modifying more than 5 files, explain the implementation plan and wait for approval.
+Prefer editing existing files over creating new ones.

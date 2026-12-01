@@ -1,0 +1,14 @@
+# Konfigurasi Server
+PORT=3000
+NODE_ENV=development
+
+# Konfigurasi Database untuk koneksi dari Lokal ke Docker
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=root
+DB_NAME=hrms
+
+# Konfigurasi JWTs
+JWT_SECRET=hrmspetro
+JWT_EXPIRES_IN=7d
