@@ -17,7 +17,13 @@ const AUDITED_TABLES = new Set([
     'inbound_orders',
     'inbound_items',
     'outbound_orders',
-    'outbound_items'
+    'outbound_items',
+    'stock_mutations',
+    'stock_mutation_items',
+    'stock_opnames',
+    'stock_opname_items',
+    'bast_documents',
+    'bast_items'
 ]);
 
 const sanitizeValues = (rawObj) => {

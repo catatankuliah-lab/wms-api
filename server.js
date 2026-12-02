@@ -37,6 +37,9 @@ const cctvCameraRoutes = require('./routes/cctvCamera.routes');
 const stockBatchRoutes = require('./routes/stockBatch.routes');
 const inboundOrderRoutes = require('./routes/inboundOrder.routes');
 const outboundOrderRoutes = require('./routes/outboundOrder.routes');
+const stockMutationRoutes = require('./routes/stockMutation.routes');
+const stockOpnameRoutes = require('./routes/stockOpname.routes');
+const bastDocumentRoutes = require('./routes/bastDocument.routes');
 
 app.use('/api/auth', authRoutes);
 app.use('/api/users', authMiddleware, userRoutes);
@@ -54,6 +57,9 @@ app.use('/api/cctv-cameras', authMiddleware, cctvCameraRoutes);
 app.use('/api/stock-batches', authMiddleware, stockBatchRoutes);
 app.use('/api/inbound-orders', authMiddleware, inboundOrderRoutes);
 app.use('/api/outbound-orders', authMiddleware, outboundOrderRoutes);
+app.use('/api/stock-mutations', authMiddleware, stockMutationRoutes);
+app.use('/api/stock-opnames', authMiddleware, stockOpnameRoutes);
+app.use('/api/bast-documents', authMiddleware, bastDocumentRoutes);
 app.use('/api/activity-logs', authMiddleware, activityLogRoutes);
 
 // Base Endpoint
