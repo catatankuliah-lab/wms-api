@@ -34,6 +34,9 @@ const warehouseUnitRoutes = require('./routes/warehouseUnit.routes');
 const warehouseZoneRoutes = require('./routes/warehouseZone.routes');
 const stapelRoutes = require('./routes/stapel.routes');
 const cctvCameraRoutes = require('./routes/cctvCamera.routes');
+const stockBatchRoutes = require('./routes/stockBatch.routes');
+const inboundOrderRoutes = require('./routes/inboundOrder.routes');
+const outboundOrderRoutes = require('./routes/outboundOrder.routes');
 
 app.use('/api/auth', authRoutes);
 app.use('/api/users', authMiddleware, userRoutes);
@@ -48,6 +51,9 @@ app.use('/api/warehouse-units', authMiddleware, warehouseUnitRoutes);
 app.use('/api/warehouse-zones', authMiddleware, warehouseZoneRoutes);
 app.use('/api/stapels', authMiddleware, stapelRoutes);
 app.use('/api/cctv-cameras', authMiddleware, cctvCameraRoutes);
+app.use('/api/stock-batches', authMiddleware, stockBatchRoutes);
+app.use('/api/inbound-orders', authMiddleware, inboundOrderRoutes);
+app.use('/api/outbound-orders', authMiddleware, outboundOrderRoutes);
 app.use('/api/activity-logs', authMiddleware, activityLogRoutes);
 
 // Base Endpoint

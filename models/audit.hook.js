@@ -12,7 +12,12 @@ const AUDITED_TABLES = new Set([
     'warehouse_units',
     'warehouse_zones',
     'stapels',
-    'cctv_cameras'
+    'cctv_cameras',
+    'stock_batches',
+    'inbound_orders',
+    'inbound_items',
+    'outbound_orders',
+    'outbound_items'
 ]);
 
 const sanitizeValues = (rawObj) => {

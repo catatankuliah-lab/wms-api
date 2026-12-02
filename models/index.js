@@ -12,6 +12,11 @@ const WarehouseUnit = require('./warehouseUnit.model');
 const WarehouseZone = require('./warehouseZone.model');
 const Stapel = require('./stapel.model');
 const CctvCamera = require('./cctvCamera.model');
+const StockBatch = require('./stockBatch.model');
+const InboundOrder = require('./inboundOrder.model');
+const InboundItem = require('./inboundItem.model');
+const OutboundOrder = require('./outboundOrder.model');
+const OutboundItem = require('./outboundItem.model');
 const { attachAuditHooks } = require('./audit.hook');
 
 Region.belongsTo(Region, {
@@ -164,6 +169,181 @@ WarehouseUnit.hasMany(CctvCamera, {
     foreignKey: 'warehouse_unit_id'
 });
 
+StockBatch.belongsTo(Stapel, {
+    as: 'stapel',
+    foreignKey: 'stapel_id'
+});
+
+Stapel.hasMany(StockBatch, {
+    as: 'stockBatches',
+    foreignKey: 'stapel_id'
+});
+
+StockBatch.belongsTo(Commodity, {
+    as: 'commodity',
+    foreignKey: 'commodity_id'
+});
+
+Commodity.hasMany(StockBatch, {
+    as: 'stockBatches',
+    foreignKey: 'commodity_id'
+});
+
+StockBatch.belongsTo(PackagingType, {
+    as: 'packagingType',
+    foreignKey: 'packaging_type_id'
+});
+
+PackagingType.hasMany(StockBatch, {
+    as: 'stockBatches',
+    foreignKey: 'packaging_type_id'
+});
+
+StockBatch.belongsTo(Counterparty, {
+    as: 'counterparty',
+    foreignKey: 'counterparty_id'
+});
+
+Counterparty.hasMany(StockBatch, {
+    as: 'stockBatches',
+    foreignKey: 'counterparty_id'
+});
+
+InboundOrder.belongsTo(BulogBranch, {
+    as: 'bulogBranch',
+    foreignKey: 'bulog_branch_id'
+});
+
+InboundOrder.belongsTo(WarehouseComplex, {
+    as: 'complex',
+    foreignKey: 'complex_id'
+});
+
+InboundOrder.belongsTo(WarehouseUnit, {
+    as: 'warehouseUnit',
+    foreignKey: 'warehouse_unit_id'
+});
+
+InboundOrder.belongsTo(Counterparty, {
+    as: 'counterparty',
+    foreignKey: 'counterparty_id'
+});
+
+InboundOrder.belongsTo(User, {
+    as: 'processor',
+    foreignKey: 'processed_by'
+});
+
+InboundOrder.belongsTo(User, {
+    as: 'approver',
+    foreignKey: 'approved_by'
+});
+
+InboundOrder.belongsTo(User, {
+    as: 'docUploader',
+    foreignKey: 'approved_doc_uploaded_by'
+});
+
+InboundOrder.belongsTo(User, {
+    as: 'poster',
+    foreignKey: 'posted_by'
+});
+
+InboundOrder.hasMany(InboundItem, {
+    as: 'items',
+    foreignKey: 'inbound_order_id'
+});
+
+InboundItem.belongsTo(InboundOrder, {
+    as: 'inboundOrder',
+    foreignKey: 'inbound_order_id'
+});
+
+InboundItem.belongsTo(Stapel, {
+    as: 'stapel',
+    foreignKey: 'stapel_id'
+});
+
+InboundItem.belongsTo(Commodity, {
+    as: 'commodity',
+    foreignKey: 'commodity_id'
+});
+
+InboundItem.belongsTo(PackagingType, {
+    as: 'packagingType',
+    foreignKey: 'packaging_type_id'
+});
+
+OutboundOrder.belongsTo(BulogBranch, {
+    as: 'bulogBranch',
+    foreignKey: 'bulog_branch_id'
+});
+
+OutboundOrder.belongsTo(WarehouseComplex, {
+    as: 'complex',
+    foreignKey: 'complex_id'
+});
+
+OutboundOrder.belongsTo(WarehouseUnit, {
+    as: 'warehouseUnit',
+    foreignKey: 'warehouse_unit_id'
+});
+
+OutboundOrder.belongsTo(Counterparty, {
+    as: 'counterparty',
+    foreignKey: 'counterparty_id'
+});
+
+OutboundOrder.belongsTo(User, {
+    as: 'processor',
+    foreignKey: 'processed_by'
+});
+
+OutboundOrder.belongsTo(User, {
+    as: 'approver',
+    foreignKey: 'approved_by'
+});
+
+OutboundOrder.belongsTo(User, {
+    as: 'docUploader',
+    foreignKey: 'approved_doc_uploaded_by'
+});
+
+OutboundOrder.belongsTo(User, {
+    as: 'poster',
+    foreignKey: 'posted_by'
+});
+
+OutboundOrder.hasMany(OutboundItem, {
+    as: 'items',
+    foreignKey: 'outbound_order_id'
+});
+
+OutboundItem.belongsTo(OutboundOrder, {
+    as: 'outboundOrder',
+    foreignKey: 'outbound_order_id'
+});
+
+OutboundItem.belongsTo(StockBatch, {
+    as: 'stockBatch',
+    foreignKey: 'stock_batch_id'
+});
+
+OutboundItem.belongsTo(Stapel, {
+    as: 'stapel',
+    foreignKey: 'stapel_id'
+});
+
+OutboundItem.belongsTo(Commodity, {
+    as: 'commodity',
+    foreignKey: 'commodity_id'
+});
+
+OutboundItem.belongsTo(PackagingType, {
+    as: 'packagingType',
+    foreignKey: 'packaging_type_id'
+});
+
 ActivityLog.belongsTo(User, {
     as: 'actor',
     foreignKey: 'actor_id'
@@ -194,5 +374,10 @@ module.exports = {
     WarehouseUnit,
     WarehouseZone,
     Stapel,
-    CctvCamera
+    CctvCamera,
+    StockBatch,
+    InboundOrder,
+    InboundItem,
+    OutboundOrder,
+    OutboundItem
 };
