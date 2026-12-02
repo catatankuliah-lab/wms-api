@@ -10,6 +10,8 @@ const Counterparty = require('./counterparty.model');
 const WarehouseComplex = require('./warehouseComplex.model');
 const WarehouseUnit = require('./warehouseUnit.model');
 const WarehouseZone = require('./warehouseZone.model');
+const Stapel = require('./stapel.model');
+const CctvCamera = require('./cctvCamera.model');
 const { attachAuditHooks } = require('./audit.hook');
 
 Region.belongsTo(Region, {
@@ -132,6 +134,36 @@ WarehouseUnit.hasMany(WarehouseZone, {
     foreignKey: 'warehouse_unit_id'
 });
 
+Stapel.belongsTo(WarehouseZone, {
+    as: 'zone',
+    foreignKey: 'zone_id'
+});
+
+WarehouseZone.hasMany(Stapel, {
+    as: 'stapels',
+    foreignKey: 'zone_id'
+});
+
+CctvCamera.belongsTo(WarehouseComplex, {
+    as: 'complex',
+    foreignKey: 'complex_id'
+});
+
+WarehouseComplex.hasMany(CctvCamera, {
+    as: 'cctvCameras',
+    foreignKey: 'complex_id'
+});
+
+CctvCamera.belongsTo(WarehouseUnit, {
+    as: 'warehouseUnit',
+    foreignKey: 'warehouse_unit_id'
+});
+
+WarehouseUnit.hasMany(CctvCamera, {
+    as: 'cctvCameras',
+    foreignKey: 'warehouse_unit_id'
+});
+
 ActivityLog.belongsTo(User, {
     as: 'actor',
     foreignKey: 'actor_id'
@@ -160,5 +192,7 @@ module.exports = {
     Counterparty,
     WarehouseComplex,
     WarehouseUnit,
-    WarehouseZone
+    WarehouseZone,
+    Stapel,
+    CctvCamera
 };
