@@ -9,14 +9,12 @@ const app = express();
 
 app.use(cors({
   origin: ['http://localhost:5173', 'http://192.168.1.2:5173', 'https://hrms.petrolum.cloud'],
-  // origin: ['https://hrms.petrolum.cloud'],
   credentials: true
 }));
 
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ limit: '50mb', extended: false }));
 
-// KONFIGURASI STATIC FOLDER YANG DISESUAIKAN KE PUBLIC/UPLOADS
 app.use('/uploads', express.static(path.join(__dirname, 'public/uploads')));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
@@ -26,10 +24,26 @@ const authRoutes = require('./routes/auth.routes');
 const regionRoutes = require('./routes/region.routes');
 const activityLogRoutes = require('./routes/activityLog.routes');
 const userRoutes = require('./routes/user.routes');
+const bulogBranchRoutes = require('./routes/bulogBranch.routes');
+const warehouseUnitTypeRoutes = require('./routes/warehouseUnitType.routes');
+const commodityRoutes = require('./routes/commodity.routes');
+const packagingTypeRoutes = require('./routes/packagingType.routes');
+const counterpartyRoutes = require('./routes/counterparty.routes');
+const warehouseComplexRoutes = require('./routes/warehouseComplex.routes');
+const warehouseUnitRoutes = require('./routes/warehouseUnit.routes');
+const warehouseZoneRoutes = require('./routes/warehouseZone.routes');
 
 app.use('/api/auth', authRoutes);
 app.use('/api/users', authMiddleware, userRoutes);
 app.use('/api/regions', authMiddleware, regionRoutes);
+app.use('/api/bulog-branches', authMiddleware, bulogBranchRoutes);
+app.use('/api/warehouse-unit-types', authMiddleware, warehouseUnitTypeRoutes);
+app.use('/api/commodities', authMiddleware, commodityRoutes);
+app.use('/api/packaging-types', authMiddleware, packagingTypeRoutes);
+app.use('/api/counterparties', authMiddleware, counterpartyRoutes);
+app.use('/api/warehouse-complexes', authMiddleware, warehouseComplexRoutes);
+app.use('/api/warehouse-units', authMiddleware, warehouseUnitRoutes);
+app.use('/api/warehouse-zones', authMiddleware, warehouseZoneRoutes);
 app.use('/api/activity-logs', authMiddleware, activityLogRoutes);
 
 // Base Endpoint
@@ -56,13 +70,13 @@ const PORT = process.env.PORT || 3000;
 const startServer = async () => {
   try {
     await sequelize.authenticate();
-    console.log('✅ Berhasil terhubung ke database (Sequelize):', process.env.DB_NAME || '');
+    console.log('Berhasil terhubung ke database (Sequelize):', process.env.DB_NAME || '');
 
     app.listen(PORT, () => {
-      console.log(`🚀 Server berjalan di port ${PORT}`);
+      console.log(`Server berjalan di port ${PORT}`);
     });
   } catch (error) {
-    console.error('❌ Gagal konek ke database:', error.message);
+    console.error('Gagal konek ke database:', error.message);
     process.exit(1);
   }
 };
